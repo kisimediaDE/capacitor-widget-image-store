@@ -1,1 +1,6 @@
-example-app
+**/android/app/src/main/assets/public/
+**/ios/App/App/public/
+**/.build/
+**/.gradle/
+**/build/
+**/dist/

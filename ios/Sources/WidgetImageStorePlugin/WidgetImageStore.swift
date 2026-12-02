@@ -3,8 +3,7 @@ import Foundation
 @objc public class WidgetImageStore: NSObject {
 
     @objc public func saveBase64Image(_ base64: String, filename: String, appGroup: String)
-        -> String?
-    {
+        -> String? {
         guard let path = WidgetImageStorePathGuard.resolveFileURL(filename: filename, appGroup: appGroup) else {
             print("❌ Invalid file path")
             return nil
@@ -64,9 +63,7 @@ import Foundation
                     filename.lowercased().hasSuffix(".jpg")
                         || filename.lowercased().hasSuffix(".jpeg")
                         || filename.lowercased().hasSuffix(".png")
-                        || filename.lowercased().hasSuffix(".webp")
-                {
-
+                        || filename.lowercased().hasSuffix(".webp") {
                     try? FileManager.default.removeItem(at: fileURL)
                 }
             }
