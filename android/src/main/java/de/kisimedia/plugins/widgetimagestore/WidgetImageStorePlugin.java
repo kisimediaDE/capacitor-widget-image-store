@@ -71,7 +71,6 @@ public class WidgetImageStorePlugin extends Plugin {
     @PluginMethod
     public void deleteExcept(PluginCall call) throws JSONException {
         JSArray keepArray = call.getArray("keep");
-        String appGroup = call.getString("appGroup");
 
         if (keepArray == null) {
             call.reject("Missing 'keep' array");

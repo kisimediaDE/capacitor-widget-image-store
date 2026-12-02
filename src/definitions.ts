@@ -64,6 +64,7 @@ export interface WidgetImageStoreSaveOptions {
    *
    * If `filename` includes an extension, it must match the resolved output format.
    * Filenames without an extension are allowed.
+   * WebP output depends on the platform encoder. Use PNG or JPEG for broad iOS compatibility.
    */
   format?: WidgetImageStoreImageFormat;
 

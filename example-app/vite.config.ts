@@ -4,7 +4,7 @@ export default defineConfig({
   root: './src',
   build: {
     outDir: '../dist',
-    minify: false,
+    target: ['chrome89', 'safari16'],
     emptyOutDir: true,
   },
 });

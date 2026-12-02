@@ -1,78 +1,67 @@
+import { Capacitor } from '@capacitor/core';
 import { WidgetImageStore } from 'capacitor-widget-image-store';
 
-const base64Default = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAADMElEQVR4nOzVwQnAIBQFQYXff81RUkQCOyDj1YOPnbXWPmeTRef+/3O/OyBjzh3CD95BfqICMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMO0TAAD//2Anhf4QtqobAAAAAElFTkSuQmCC"; // Beispiel-Daten oder reale Daten
-const filenameDefault = "example-image.png"; // Beispiel-Dateiname
-const appGroup = "group.de.kisimedia.WidgetImageStore"; // dein AppGroup-Identifier
-const keep = ['widget-a.jpg', 'example-image.png']; // Beispiel-Dateinamen, die behalten werden sollen
+const form = document.getElementById('image-form');
+const result = document.getElementById('result');
+const { appGroup, base64, filename, format, quality, resize } = form.elements;
 
-document.getElementById('base64').value = base64Default;
-document.getElementById('filename').value = filenameDefault;
+base64.value =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAADMElEQVR4nOzVwQnAIBQFQYXff81RUkQCOyDj1YOPnbXWPmeTRef+/3O/OyBjzh3CD95BfqICMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMK0CMO0TAAD//2Anhf4QtqobAAAAAElFTkSuQmCC';
 
-const resultBox = document.getElementById('result');
+if (!Capacitor.isNativePlatform()) {
+  result.textContent = 'Open the iOS or Android app to test image storage.';
+}
 
-window.saveImage = async () => {
-  const filename = document.getElementById('filename').value;
-  const base64 = document.getElementById('base64').value;
-  const resize = document.getElementById('resize').checked;
+const fileOptions = () => ({ filename: filename.value.trim(), appGroup: appGroup.value.trim() });
 
+async function run(action) {
   try {
-    const res = await WidgetImageStore.save({ base64, filename, appGroup, resize });
-    resultBox.textContent = `✅ Saved to: ${res.path}`;
-  } catch (err) {
-    resultBox.textContent = `❌ Error: ${err.message}`;
+    result.textContent = await action();
+  } catch (error) {
+    result.textContent = `Error: ${error.message}`;
   }
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  void run(async () => {
+    const { path } = await WidgetImageStore.save({
+      ...fileOptions(),
+      base64: base64.value.trim(),
+      format: format.value,
+      quality: quality.value === '' ? undefined : quality.valueAsNumber,
+      resize: resize.checked,
+    });
+    return `Saved to ${path}`;
+  });
+});
+
+const actions = {
+  delete: async () => {
+    const options = fileOptions();
+    await WidgetImageStore.delete(options);
+    return `Deleted ${options.filename}`;
+  },
+  'delete-except': async () => {
+    const options = fileOptions();
+    await WidgetImageStore.deleteExcept({ appGroup: options.appGroup, keep: [options.filename] });
+    return `Deleted other images, kept ${options.filename} if present.`;
+  },
+  list: async () => {
+    const { files } = await WidgetImageStore.list({ appGroup: appGroup.value.trim() });
+    return files.length ? files.join('\n') : 'No images found.';
+  },
+  exists: async () => {
+    const options = fileOptions();
+    const { exists } = await WidgetImageStore.exists(options);
+    return exists ? `Found ${options.filename}` : `No image named ${options.filename}`;
+  },
+  'get-path': async () => {
+    const { path } = await WidgetImageStore.getPath(fileOptions());
+    return path;
+  },
 };
 
-window.deleteImage = async () => {
-  const filename = document.getElementById('filename').value;
-  const appGroup = 'group.de.kisimedia.WidgetImageStore';
-
-  try {
-    await WidgetImageStore.delete({ filename, appGroup });
-    resultBox.textContent = `🗑️ Deleted: ${filename}`;
-  } catch (err) {
-    resultBox.textContent = `❌ Error: ${err.message}`;
-  }
-};
-
-window.deleteExceptImages = async () => {
-  try {
-    await WidgetImageStore.deleteExcept({ keep, appGroup });
-    resultBox.textContent = `🗑️ Deleted except: ${keep.join(', ')}`;
-  } catch (err) {
-    resultBox.textContent = `❌ Error: ${err.message}`;
-  }
-};
-
-window.listImages = async () => {
-  try {
-    const result = await WidgetImageStore.list({ appGroup });
-    resultBox.textContent = `📂 Files:\n${result.files.join('\n')}`;
-  } catch (err) {
-    resultBox.textContent = `❌ Error: ${err.message}`;
-  }
-};
-
-window.existsImage = async () => {
-  const filename = document.getElementById('filename').value;
-
-  try {
-    const result = await WidgetImageStore.exists({ filename, appGroup });
-    resultBox.textContent = result.exists
-      ? `✅ File exists: ${filename}`
-      : `❌ File does NOT exist: ${filename}`;
-  } catch (err) {
-    resultBox.textContent = `❌ Error: ${err.message}`;
-  }
-};
-
-window.getImagePath = async () => {
-  const filename = document.getElementById('filename').value;
-
-  try {
-    const result = await WidgetImageStore.getPath({ filename, appGroup });
-    resultBox.textContent = `📍 Path: ${result.path}`;
-  } catch (err) {
-    resultBox.textContent = `❌ Error: ${err.message}`;
-  }
-};
+for (const button of form.querySelectorAll('[data-action]')) {
+  button.addEventListener('click', () => void run(actions[button.dataset.action]));
+}

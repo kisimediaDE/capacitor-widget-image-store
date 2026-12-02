@@ -47,8 +47,7 @@ enum WidgetImageStorePathGuard {
 
         if FileManager.default.fileExists(atPath: fileURL.path),
             let values = try? fileURL.resourceValues(forKeys: [.isSymbolicLinkKey]),
-            values.isSymbolicLink == true
-        {
+            values.isSymbolicLink == true {
             return .failure(.invalidPath)
         }
 

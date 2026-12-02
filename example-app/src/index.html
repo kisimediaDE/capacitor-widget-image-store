@@ -1,132 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Widget Image Store</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Widget Image Store Tester</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: env(safe-area-inset-top, 2rem) env(safe-area-inset-right, 2rem) env(safe-area-inset-bottom, 2rem) env(safe-area-inset-left, 2rem);
-      box-sizing: border-box;
-      margin: 0;
-      background: #f5f7fa;
-      color: #333;
-      max-width: 100vh;
-    }
+      body {
+        display: grid;
+        min-height: 100vh;
+        box-sizing: border-box;
+        margin: 0;
+        padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+          max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+        background: Canvas;
+        color: CanvasText;
+      }
 
-    h1 {
-      text-align: center;
-      color: #ef7c00;
-    }
+      main {
+        width: min(100%, 32rem);
+        margin: auto;
+      }
 
-    .container {
-      max-width: 500px;
-      width: 100%;
-      box-sizing: border-box;
-      margin: 0 auto;
-      background: white;
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
+      h1 {
+        margin-top: 0;
+        font-size: 1.75rem;
+      }
 
-    label {
-      display: block;
-      margin-top: 1rem;
-      font-weight: bold;
-    }
+      form,
+      label {
+        display: grid;
+        gap: 0.5rem;
+      }
 
-    input[type="text"] {
-      width: 100%;
-      padding: 0.5rem;
-      margin-top: 0.25rem;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-    }
+      form {
+        gap: 1rem;
+      }
 
-    textarea {
-      width: 100%;
-      height: 120px;
-      margin-top: 0.25rem;
-      padding: 0.5rem;
-      border-radius: 6px;
-    }
+      input,
+      textarea,
+      select,
+      button {
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 0.65rem;
+        border: 1px solid;
+        border-radius: 0.5rem;
+        font: inherit;
+      }
 
-    button {
-      margin-top: 1.5rem;
-      width: 100%;
-      padding: 0.75rem;
-      border: none;
-      border-radius: 6px;
-      background: #ef7c00;
-      color: white;
-      font-size: 1rem;
-      cursor: pointer;
-    }
+      textarea {
+        min-height: 6rem;
+        resize: vertical;
+      }
 
-    button:hover {
-      background: #d76d00;
-    }
+      .settings,
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+        gap: 0.5rem;
+      }
 
-    .result {
-      margin-top: 1.5rem;
-      font-size: 0.9rem;
-      background: #eef3f7;
-      padding: 0.75rem;
-      border-radius: 6px;
-      white-space: pre-wrap;
-      overflow-wrap: break-word;
-      word-break: break-word;
-      max-width: 100%;
-      box-sizing: border-box;
-    }
-  </style>
-</head>
+      .checkbox {
+        display: flex;
+        align-items: center;
+      }
 
-<body>
-  <div class="container">
-    <h1>Widget Image Store</h1>
-    <label for="filename">Filename:</label>
-    <input type="text" id="filename" value="testwidget.jpg" />
+      button {
+        min-height: 2.75rem;
+        cursor: pointer;
+      }
 
-    <label for="base64">Base64 Image:</label>
-    <textarea id="base64"></textarea>
+      button[type='submit'] {
+        background: #a64f00;
+        color: white;
+        border-color: #a64f00;
+        font-weight: 600;
+      }
 
-    <label><input type="checkbox" id="resize" /> Resize Image (max 1024px)</label>
-
-    <button onclick="saveImage()">
-      Save Image
-    </button>
-    <button onclick="deleteImage()" style="background: #717776; margin-top: 0.5rem">
-      Delete Image
-    </button>
-    <button onclick="deleteExceptImages()" style="background: #717776; margin-top: 0.5rem">
-      Delete Except Images
-    </button>
-    <button onclick="listImages()" style="background: green; margin-top: 0.5rem">
-      List Images
-    </button>
-    <button onclick="existsImage()" style="background: #444; margin-top: 0.5rem">
-      Check if File Exists
-    </button>
-    <button onclick="getImagePath()" style="background: #444; margin-top: 0.5rem">
-      Get File Path
-    </button>
-
-    <div class="result" id="result"></div>
-  </div>
-
-  <script src="./js/example.js" type="module"></script>
-</body>
-
+      #result {
+        display: block;
+        min-height: 3rem;
+        margin-top: 1rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Widget Image Store</h1>
+      <form id="image-form">
+        <label>
+          App Group (iOS)
+          <input name="appGroup" type="text" value="group.de.kisimedia.WidgetImageStore" spellcheck="false" />
+        </label>
+        <label>
+          Filename
+          <input name="filename" type="text" value="example-image.png" spellcheck="false" required />
+        </label>
+        <label>
+          Base64 image
+          <textarea name="base64" spellcheck="false" required></textarea>
+        </label>
+        <div class="settings">
+          <label>
+            Output format
+            <select name="format">
+              <option value="auto">Auto</option>
+              <option value="jpeg">JPEG (.jpg)</option>
+              <option value="png">PNG (.png)</option>
+              <option value="webp">WebP (.webp)</option>
+            </select>
+          </label>
+          <label>
+            Quality (0–1)
+            <input name="quality" type="number" min="0" max="1" step="0.01" value="0.85" />
+          </label>
+        </div>
+        <label class="checkbox"><input name="resize" type="checkbox" /> Resize to fit 1024 px</label>
+        <button type="submit">Save image</button>
+        <div class="actions">
+          <button type="button" data-action="list">List images</button>
+          <button type="button" data-action="exists">Check if image exists</button>
+          <button type="button" data-action="get-path">Get image path</button>
+          <button type="button" data-action="delete">Delete image</button>
+          <button type="button" data-action="delete-except">Delete other images</button>
+        </div>
+      </form>
+      <output id="result" role="status" aria-atomic="true"></output>
+    </main>
+    <script src="./js/example.js" type="module"></script>
+  </body>
 </html>
